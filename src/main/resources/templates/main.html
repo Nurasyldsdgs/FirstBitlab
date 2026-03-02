@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link th:insert="links.html">
+</head>
+<body>
+<div class="container text-center my-5">
+  <h1 class="fw-bold">Electronic shop items</h1>
+</div>
+
+<div class="container">
+    <div class="row g-4">
+
+        <div class="col-md-4"  th:each="item : ${it}">
+            <div class="card h-100 shadow">
+                <div class="card-body text-center">
+
+                    <h5 class="card-title" th:text="${item.name}"></h5>
+
+                    <p class="card-text" th:text="${item.description}"></p>
+
+                    <h4 class="text-success">
+                        <span th:text="${item.price}"></span> $
+                    </h4>
+
+                    <a class="btn btn-success">DETAILS</a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
